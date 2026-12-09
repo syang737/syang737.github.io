@@ -1,65 +1,302 @@
 <!DOCTYPE html>
 <html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simon Yang</title>
+  <meta name="description" content="Simon Yang — data science, quantitative risk, and software engineering in New York.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%234f46e5'/><text x='50' y='68' font-size='52' font-family='monospace' font-weight='700' text-anchor='middle' fill='white'>sy</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fafaf9;
+      --surface: #ffffff;
+      --text: #18181b;
+      --muted: #71717a;
+      --border: #e4e4e7;
+      --accent: #4f46e5;
+      --accent-soft: rgba(79, 70, 229, .08);
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0b0f;
+        --surface: #131318;
+        --text: #ececf1;
+        --muted: #8b8b98;
+        --border: #24242c;
+        --accent: #8b85ff;
+        --accent-soft: rgba(139, 133, 255, .1);
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 400 16px/1.65 Inter, system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    body::before {
+      content: "";
+      position: fixed; inset: 0; z-index: -1;
+      background:
+        radial-gradient(600px circle at 15% 0%, var(--accent-soft), transparent 60%),
+        radial-gradient(500px circle at 100% 30%, var(--accent-soft), transparent 60%);
+      pointer-events: none;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 760px; margin: 0 auto; padding-inline: clamp(1.25rem, 5vw, 2rem); }
 
-  <head>
+    /* nav */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      backdrop-filter: saturate(180%) blur(12px);
+      -webkit-backdrop-filter: saturate(180%) blur(12px);
+      background: color-mix(in srgb, var(--bg) 75%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+    nav .logo { font-family: var(--mono); font-weight: 500; text-decoration: none; }
+    nav .logo span { color: var(--accent); }
+    nav ul { display: flex; gap: clamp(.75rem, 3vw, 1.5rem); list-style: none; margin: 0; padding: 0; }
+    nav ul a { font-size: .875rem; color: var(--muted); text-decoration: none; transition: color .15s; }
+    nav ul a:hover { color: var(--text); }
+    @media (max-width: 480px) { nav ul li.hide-sm { display: none; } }
 
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    /* hero */
+    header { padding-block: clamp(4rem, 14vw, 8rem) clamp(3rem, 8vw, 5rem); }
+    .eyebrow { font-family: var(--mono); font-size: .85rem; color: var(--accent); margin: 0 0 1rem; }
+    h1 {
+      font-size: clamp(2.5rem, 9vw, 4.25rem);
+      line-height: 1.05; letter-spacing: -.04em; font-weight: 800;
+      margin: 0 0 1.25rem;
+    }
+    h1 .grad {
+      background: linear-gradient(90deg, var(--accent), #ec4899);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .lede { font-size: clamp(1.05rem, 2.5vw, 1.2rem); color: var(--muted); max-width: 36rem; margin: 0 0 2rem; }
+    .lede strong { color: var(--text); font-weight: 500; }
+    .links { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .55rem 1rem; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface);
+      font-size: .9rem; font-weight: 500; text-decoration: none;
+      transition: transform .15s, border-color .15s, box-shadow .15s;
+    }
+    .btn:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 6px 20px -8px var(--accent); }
+    .btn.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .btn svg { width: 16px; height: 16px; fill: currentColor; }
 
-    <title>Simon Yang</title>
+    /* sections */
+    section { padding-block: clamp(2.5rem, 7vw, 4rem); border-top: 1px solid var(--border); }
+    h2 {
+      font-family: var(--mono); font-size: .8rem; font-weight: 500;
+      text-transform: uppercase; letter-spacing: .12em; color: var(--muted);
+      margin: 0 0 2rem;
+    }
+    h2::before { content: "// "; color: var(--accent); }
 
-    <!-- Bootstrap core CSS -->
-    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    /* timeline */
+    .job { position: relative; padding-left: 1.5rem; margin-bottom: 2.75rem; }
+    .job:last-child { margin-bottom: 0; }
+    .job::before {
+      content: ""; position: absolute; left: 0; top: .55rem; bottom: -2.75rem;
+      width: 1px; background: var(--border);
+    }
+    .job:last-child::before { bottom: 0; }
+    .job::after {
+      content: ""; position: absolute; left: -4px; top: .45rem;
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--bg); border: 2px solid var(--accent);
+    }
+    .job-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; align-items: baseline; }
+    h3 { font-size: 1.1rem; font-weight: 600; margin: 0; letter-spacing: -.01em; }
+    .date { font-family: var(--mono); font-size: .8rem; color: var(--muted); white-space: nowrap; }
+    .role { color: var(--accent); font-size: .95rem; margin: .15rem 0 .75rem; }
+    .sub-role { margin-top: 1.25rem; }
+    ul.points { margin: 0; padding: 0; list-style: none; }
+    ul.points li { position: relative; padding-left: 1.1rem; margin-bottom: .45rem; color: var(--muted); font-size: .95rem; }
+    ul.points li::before { content: "▹"; position: absolute; left: 0; color: var(--accent); }
+    ul.points b { color: var(--text); font-weight: 500; }
 
-    <!-- Custom fonts for this template -->
-    <link href="https://fonts.googleapis.com/css?family=Saira+Extra+Condensed:500,700" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css?family=Muli:400,400i,800,800i" rel="stylesheet">
-    <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet">
+    /* projects */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .card {
+      display: flex; flex-direction: column;
+      padding: 1.5rem; border-radius: 14px;
+      background: var(--surface); border: 1px solid var(--border);
+      text-decoration: none;
+      transition: transform .2s, border-color .2s, box-shadow .2s;
+    }
+    a.card:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 12px 30px -16px var(--accent); }
+    .card h3 { display: flex; justify-content: space-between; gap: .5rem; }
+    .card h3 .arrow { color: var(--muted); transition: transform .2s, color .2s; }
+    a.card:hover .arrow { transform: translate(3px, -3px); color: var(--accent); }
+    .card p { color: var(--muted); font-size: .92rem; margin: .6rem 0 1.25rem; flex: 1; }
+    .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; list-style: none; }
+    .tags li {
+      font-family: var(--mono); font-size: .72rem;
+      padding: .2rem .55rem; border-radius: 6px;
+      background: var(--accent-soft); color: var(--accent);
+    }
 
-    <!-- Custom styles for this template -->
-    <link href="css/resume.css" rel="stylesheet">
-    <link rel="stylesheet" href="index.css">
+    /* skills */
+    .skills { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem 1.5rem; margin: 0; }
+    .skills dt { font-family: var(--mono); font-size: .8rem; color: var(--muted); padding-top: .2rem; }
+    .skills dd { margin: 0; }
+    @media (max-width: 560px) {
+      .skills { grid-template-columns: 1fr; gap: .4rem; }
+      .skills dd { margin-bottom: .9rem; }
+    }
 
-  </head>
+    footer { padding-block: 3rem; border-top: 1px solid var(--border); font-family: var(--mono); font-size: .8rem; color: var(--muted); }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+    footer a { text-decoration: none; }
+    footer a:hover { color: var(--accent); }
 
-  <body >
+    /* reveal on scroll */
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .btn, .card { transition: none; }
+    }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  </style>
+</head>
+<body>
 
-    <div class="container-fluid p-0">
-
-        
-        <h1 class="mb-0 center">Hi! I'm Simon
-         <span class="text-primary">Yang</span>
-        </h1>
-
-        <span class="d-sm-block">
-        </span>
-
-        <div class="social-icons center">
-          <a href="https://www.linkedin.com/in/simon-yang-01b254131/">
-            <i class="fab fa-linkedin-in"></i>
-          </a>
-          <a href="https://github.com/syang737">
-            <i class="fab fa-github"></i>
-          </a>
-          <a href="img/resume.pdf">
-            <i class="fas fa-file-alt"></i>
-          </a>
-          <a href="mailto:sy1924@nyu.edu">
-            <i class="fas fa-envelope"></i>
-          </a>
-        </div>
+  <nav>
+    <div class="wrap">
+      <a class="logo" href="#top">simon<span>.</span>yang</a>
+      <ul>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li class="hide-sm"><a href="#skills">Skills</a></li>
+        <li><a href="img/resume.pdf">Resume</a></li>
+      </ul>
     </div>
+  </nav>
 
-    <!-- Bootstrap core JavaScript -->
-    <script src="vendor/jquery/jquery.min.js"></script>
-    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <main id="top">
+    <header class="wrap">
+      <p class="eyebrow">Jersey City, NJ</p>
+      <h1>Hi, I'm Simon <span class="grad">Yang</span>.</h1>
+      <p class="lede">
+        I work at the intersection of <strong>quantitative risk</strong>, <strong>data science</strong>, and
+        <strong>software engineering</strong>. Currently building risk and liquidity systems at Webull;
+        previously at AWS and Millennium.
+      </p>
+      <div class="links">
+        <a class="btn primary" href="img/resume.pdf">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm-1 7V3.5L18.5 9zM8 13h8v2H8zm0 4h8v2H8z"/></svg>
+          Resume
+        </a>
+        <a class="btn" href="https://github.com/syang737">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.4-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://www.linkedin.com/in/simon-yang-01b254131/">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.6V9h3.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>
+          LinkedIn
+        </a>
+        <a class="btn" href="mailto:simon.m.yang@gmail.com">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg>
+          Email
+        </a>
+      </div>
+    </header>
 
-    <!-- Plugin JavaScript -->
-    <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
+    <section id="experience" class="wrap reveal">
+      <h2>Experience</h2>
 
-    <!-- Custom scripts for this template -->
-    <script src="js/resume.min.js"></script>
+      <article class="job">
+        <div class="job-head"><h3>Webull Financial</h3><span class="date">Mar 2024 — Present</span></div>
+        <p class="role">Senior Associate, Data Science &amp; Quantitative Risk</p>
+        <ul class="points">
+          <li>Led integration with Cboe's Hanweck to simulate OCC reserve requirements within 2% of actuals, <b>freeing $10MM+ in recurring posted collateral</b>.</li>
+          <li>Spearheaded near real-time firm liquidity dashboarding from settlement and banking feeds, enabling finance to <b>fund within 2% of true need</b>.</li>
+          <li>Revamped the firm's margin requirement model with historical analysis in SQL and Python, <b>increasing margin utilization by 30%+</b>.</li>
+          <li>Built routing-number anomaly detection pipelines, <b>cutting fraudulent activity by 50%+</b>; delivered executive dashboards on AUM, margin, and concentration.</li>
+          <li>Scoped new products for launch, including prediction market perpetuals and pre-IPO exposure, shaping go/no-go decisions.</li>
+          <li>Consolidated data across 100+ vendors into a unified management system, surfacing redundant subscriptions to leadership.</li>
+        </ul>
+      </article>
 
-  </body>
+      <article class="job">
+        <div class="job-head"><h3>Amazon Web Services</h3><span class="date">Jul 2022 — Feb 2024</span></div>
+        <p class="role">Software Development Engineer</p>
+        <ul class="points">
+          <li>Built core components for hierarchy-based access control in Amazon Connect, <b>replacing 6,000+ manually configured tags</b> and security profiles with a scalable permissions model.</li>
+          <li>Led migration of the team's auth service to native AWS, authoring design docs and test plans, and launching changes <b>impacting millions of users</b>.</li>
+        </ul>
+      </article>
 
+      <article class="job">
+        <div class="job-head"><h3>Millennium Management</h3><span class="date">Jun 2019 — Jun 2022</span></div>
+        <p class="role">Risk Analyst, Equities</p>
+        <ul class="points">
+          <li>Monitored risk and composition of <b>30+ portfolios</b>, reporting PnL and exposure directly to senior management.</li>
+          <li>Built automated guideline-overage reporting in R, <b>reducing overages by 70%+</b>.</li>
+          <li>Built SQL pipelines for risk metrics and automated reporting; maintained SPAC data to report exposure and capital.</li>
+        </ul>
+        <p class="role sub-role">Risk Management Summer Analyst</p>
+        <ul class="points">
+          <li>Constructed a cyclical-defensive tilt risk factor in R, <b>capturing a $150MM PnL drawdown</b>.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="projects" class="wrap reveal">
+      <h2>Projects</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Kalshi Combo Arbitrage</h3>
+          <p>Reverse-engineered prediction-market fee and settlement mechanics to find dislocations between combo contracts and leg-implied joint probabilities. Delta-hedged sizing, replay backtester, and an MCP server for conversational monitoring.</p>
+          <ul class="tags"><li>Python</li><li>SQLite</li><li>Docker</li><li>MCP</li></ul>
+        </div>
+        <a class="card" href="https://potpourri.lol">
+          <h3>potpourri.lol <span class="arrow">↗</span></h3>
+          <p>A live daily trivia game. Built and deployed on Next.js 16 and React 19, backed by serverless Postgres via Prisma and hosted on Vercel.</p>
+          <ul class="tags"><li>TypeScript</li><li>Next.js</li><li>PostgreSQL</li><li>Prisma</li></ul>
+        </a>
+      </div>
+    </section>
+
+    <section id="skills" class="wrap reveal">
+      <h2>Skills &amp; Education</h2>
+      <dl class="skills">
+        <dt>Languages</dt><dd>Python, SQL, R, TypeScript, JavaScript, Java</dd>
+        <dt>Data &amp; Infra</dt><dd>Iceberg, PostgreSQL, MySQL, ETL pipelines, AWS, Linux, Git, Tableau, Bloomberg</dd>
+        <dt>AI Tooling</dt><dd>LLM application development, MCP, Claude Code, Codex</dd>
+        <dt>Spoken</dt><dd>English (native), Chinese (fluent)</dd>
+        <dt>Certification</dt><dd>SIE (Securities Industry Essentials)</dd>
+        <dt>Education</dt><dd>NYU Stern — BS Data Science &amp; Finance, Minor in Computer Science <span class="date">&nbsp;2020</span></dd>
+      </dl>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="yr">2026</span> Simon Yang</span>
+      <a href="mailto:simon.m.yang@gmail.com">simon.m.yang@gmail.com</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("yr").textContent = new Date().getFullYear();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  </script>
+</body>
 </html>
